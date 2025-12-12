@@ -1,5 +1,5 @@
-
-
+from datetime import datetime
+import time
 def part1():
     with open ("input.txt") as f:
         f = f.read().split(',')
@@ -23,10 +23,11 @@ def part1():
     print(total)
 
 def part2():
+    
     with open ("input.txt") as f:
         f = f.read().split(',')
    
-    
+    start_time = time.perf_counter()
     total = 0
     for line in f:
         start_str, end_str = line.strip().split('-')
@@ -46,9 +47,11 @@ def part2():
                 
                 total += number
     print(total)
+    end = time.perf_counter()
+    elapsed = (end - start_time) 
+    print(f'Duration: {elapsed:.3f}')
 
 
 
-
-part1()
+# part1()
 part2()

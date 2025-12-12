@@ -8,7 +8,7 @@ import (
 	"strings"
 )
 
-func main() {
+func Run() {
 	instructions := parseFile("input.txt")
 	part1(instructions)
 	part2(instructions)
