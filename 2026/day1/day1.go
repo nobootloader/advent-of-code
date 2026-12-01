@@ -19,37 +19,21 @@ type ID struct {
 }
 
 func part1(list []string) {
-	var top3 []int
+
 	intList := utils.StringSliceToInt(list)
 	IDMap := countOccurrence(intList)
-	SortedIDs := processMap(IDMap)
+	threeMostCommon := processMap(IDMap, "ascending")
 
-	for j := 0; j < min(3, len(SortedIDs)); j++ {
-		top3 = append(top3, SortedIDs[j].Key)
-	}
-	total := 1
-	for _, num := range top3 {
-		total *= num
-	}
-	fmt.Println("part 1: ", total)
+	fmt.Println("part 1: ", threeMostCommon)
 }
 
 func part2(list []string) {
-	var top3 []int
+
 	intList := utils.StringSliceToInt(list)
 	IDMap := countOccurrence(intList)
-	SortedIDs := processMap(IDMap)
+	threeLeastCommon := processMap(IDMap, "descending")
 
-	slices.Reverse(SortedIDs)
-
-	for j := 0; j < min(3, len(SortedIDs)); j++ {
-		top3 = append(top3, SortedIDs[j].Key)
-	}
-	total := 1
-	for _, num := range top3 {
-		total *= num
-	}
-	fmt.Println("part 2: ", total)
+	fmt.Println("part 2: ", threeLeastCommon)
 }
 
 func countOccurrence(list []int) map[int]int {
@@ -60,16 +44,31 @@ func countOccurrence(list []int) map[int]int {
 	return IDCount
 }
 
-func processMap(IdMap map[int]int) []ID {
+func processMap(IdMap map[int]int, direction string) int {
 	var IDs []ID
-
+	var top3 []int
 	for key, value := range IdMap {
 		IDs = append(IDs, ID{key, value})
 	}
+	if direction == "ascending" {
+		slices.SortFunc(IDs, func(a, b ID) int {
+			return cmp.Compare(b.Count, a.Count)
+		})
+	}
+	if direction == "descending" {
+		slices.SortFunc(IDs, func(a, b ID) int {
+			return cmp.Compare(a.Count, b.Count)
+		})
+	}
 
-	slices.SortFunc(IDs, func(a, b ID) int {
-		return cmp.Compare(b.Count, a.Count)
-	})
+	for j := 0; j < min(3, len(IDs)); j++ {
+		top3 = append(top3, IDs[j].Key)
+	}
 
-	return IDs
+	total := 1
+	for _, num := range top3 {
+		total *= num
+	}
+
+	return total
 }
